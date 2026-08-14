@@ -1,0 +1,483 @@
+{
+  "system": {
+    "hostname": "bigip01.enterprise.mil",
+    "version": "17.1.1.1",
+    "build": "0.0.2",
+    "edition": "Point Release 1",
+    "failover_state": "active",
+    "sync_status": "In Sync",
+    "management_ip": "192.168.100.245",
+    "uptime_seconds": 1284500,
+    "cpu_usage_pct": 14.5,
+    "memory_usage_pct": 42.1,
+    "active_connections": 18450,
+    "throughput_in_bps": 128500000,
+    "throughput_out_bps": 342000000
+  },
+  "nodes": [
+    {
+      "name": "web01.internal.mil",
+      "partition": "Common",
+      "address": "10.100.20.11",
+      "state": "unchecked",
+      "session": "user-enabled",
+      "monitor": "default",
+      "description": "Enterprise Web Frontend Node 01",
+      "connection_limit": 0,
+      "dynamic_ratio": 1
+    },
+    {
+      "name": "web02.internal.mil",
+      "partition": "Common",
+      "address": "10.100.20.12",
+      "state": "unchecked",
+      "session": "user-enabled",
+      "monitor": "default",
+      "description": "Enterprise Web Frontend Node 02",
+      "connection_limit": 0,
+      "dynamic_ratio": 1
+    },
+    {
+      "name": "web03.internal.mil",
+      "partition": "Common",
+      "address": "10.100.20.13",
+      "state": "unchecked",
+      "session": "user-disabled",
+      "monitor": "default",
+      "description": "Enterprise Web Frontend Node 03 (Standby/Drained)",
+      "connection_limit": 0,
+      "dynamic_ratio": 1
+    },
+    {
+      "name": "exch01.internal.mil",
+      "partition": "Common",
+      "address": "10.100.20.21",
+      "state": "unchecked",
+      "session": "user-enabled",
+      "monitor": "default",
+      "description": "Exchange Mailbox Frontend 01",
+      "connection_limit": 0,
+      "dynamic_ratio": 1
+    },
+    {
+      "name": "exch02.internal.mil",
+      "partition": "Common",
+      "address": "10.100.20.22",
+      "state": "unchecked",
+      "session": "user-enabled",
+      "monitor": "default",
+      "description": "Exchange Mailbox Frontend 02",
+      "connection_limit": 0,
+      "dynamic_ratio": 1
+    },
+    {
+      "name": "api01.internal.mil",
+      "partition": "Common",
+      "address": "10.100.20.31",
+      "state": "unchecked",
+      "session": "user-enabled",
+      "monitor": "default",
+      "description": "Microservices API Gateway Node 01",
+      "connection_limit": 0,
+      "dynamic_ratio": 1
+    },
+    {
+      "name": "api02.internal.mil",
+      "partition": "Common",
+      "address": "10.100.20.32",
+      "state": "unchecked",
+      "session": "user-enabled",
+      "monitor": "default",
+      "description": "Microservices API Gateway Node 02",
+      "connection_limit": 0,
+      "dynamic_ratio": 1
+    },
+    {
+      "name": "app_solo.internal.mil",
+      "partition": "Common",
+      "address": "10.100.20.90",
+      "state": "unchecked",
+      "session": "user-enabled",
+      "monitor": "default",
+      "description": "Legacy Mainframe Connector (Solo Active Node)",
+      "connection_limit": 0,
+      "dynamic_ratio": 1
+    },
+    {
+      "name": "dead01.internal.mil",
+      "partition": "Common",
+      "address": "10.100.20.98",
+      "state": "unchecked",
+      "session": "user-enabled",
+      "monitor": "default",
+      "description": "Decommissioned Node A",
+      "connection_limit": 0,
+      "dynamic_ratio": 1
+    },
+    {
+      "name": "dead02.internal.mil",
+      "partition": "Common",
+      "address": "10.100.20.99",
+      "state": "unchecked",
+      "session": "user-enabled",
+      "monitor": "default",
+      "description": "Decommissioned Node B",
+      "connection_limit": 0,
+      "dynamic_ratio": 1
+    }
+  ],
+  "pools": [
+    {
+      "name": "pool_sharepoint_https",
+      "partition": "Common",
+      "load_balancing_mode": "round-robin",
+      "monitor": "/Common/https_443",
+      "description": "Production SharePoint 2019 Farm",
+      "min_active_members": 1,
+      "members": [
+        {
+          "name": "web01.internal.mil:443",
+          "node_name": "web01.internal.mil",
+          "partition": "Common",
+          "address": "10.100.20.11",
+          "port": 443,
+          "session": "user-enabled",
+          "state": "enabled",
+          "monitor_status": "up",
+          "ratio": 1,
+          "priority_group": 0,
+          "active_connections": 240,
+          "total_requests": 1420500
+        },
+        {
+          "name": "web02.internal.mil:443",
+          "node_name": "web02.internal.mil",
+          "partition": "Common",
+          "address": "10.100.20.12",
+          "port": 443,
+          "session": "user-enabled",
+          "state": "enabled",
+          "monitor_status": "up",
+          "ratio": 1,
+          "priority_group": 0,
+          "active_connections": 215,
+          "total_requests": 1390400
+        },
+        {
+          "name": "web03.internal.mil:443",
+          "node_name": "web03.internal.mil",
+          "partition": "Common",
+          "address": "10.100.20.13",
+          "port": 443,
+          "session": "user-disabled",
+          "state": "enabled",
+          "monitor_status": "up",
+          "ratio": 1,
+          "priority_group": 0,
+          "active_connections": 0,
+          "total_requests": 842100
+        }
+      ]
+    },
+    {
+      "name": "pool_intranet_http",
+      "partition": "Common",
+      "load_balancing_mode": "least-connections-member",
+      "monitor": "/Common/http",
+      "description": "Internal Port 80 Redirect & Portal",
+      "min_active_members": 1,
+      "members": [
+        {
+          "name": "web01.internal.mil:80",
+          "node_name": "web01.internal.mil",
+          "partition": "Common",
+          "address": "10.100.20.11",
+          "port": 80,
+          "session": "user-enabled",
+          "state": "enabled",
+          "monitor_status": "up",
+          "ratio": 1,
+          "priority_group": 0,
+          "active_connections": 45,
+          "total_requests": 850300
+        },
+        {
+          "name": "web02.internal.mil:80",
+          "node_name": "web02.internal.mil",
+          "partition": "Common",
+          "address": "10.100.20.12",
+          "port": 80,
+          "session": "user-enabled",
+          "state": "enabled",
+          "monitor_status": "up",
+          "ratio": 1,
+          "priority_group": 0,
+          "active_connections": 50,
+          "total_requests": 849100
+        }
+      ]
+    },
+    {
+      "name": "pool_pki_crl",
+      "partition": "Common",
+      "load_balancing_mode": "round-robin",
+      "monitor": "/Common/http",
+      "description": "PKI Certificate Revocation List Distribution",
+      "min_active_members": 1,
+      "members": [
+        {
+          "name": "web01.internal.mil:8088",
+          "node_name": "web01.internal.mil",
+          "partition": "Common",
+          "address": "10.100.20.11",
+          "port": 8088,
+          "session": "user-enabled",
+          "state": "enabled",
+          "monitor_status": "up",
+          "ratio": 1,
+          "priority_group": 0,
+          "active_connections": 18,
+          "total_requests": 492000
+        }
+      ]
+    },
+    {
+      "name": "pool_exchange_owa",
+      "partition": "Common",
+      "load_balancing_mode": "least-connections-member",
+      "monitor": "/Common/https_443",
+      "description": "Exchange Outlook Web Access 2019",
+      "min_active_members": 1,
+      "members": [
+        {
+          "name": "exch01.internal.mil:443",
+          "node_name": "exch01.internal.mil",
+          "partition": "Common",
+          "address": "10.100.20.21",
+          "port": 443,
+          "session": "user-enabled",
+          "state": "enabled",
+          "monitor_status": "up",
+          "ratio": 1,
+          "priority_group": 0,
+          "active_connections": 380,
+          "total_requests": 3410000
+        },
+        {
+          "name": "exch02.internal.mil:443",
+          "node_name": "exch02.internal.mil",
+          "partition": "Common",
+          "address": "10.100.20.22",
+          "port": 443,
+          "session": "user-enabled",
+          "state": "enabled",
+          "monitor_status": "up",
+          "ratio": 1,
+          "priority_group": 0,
+          "active_connections": 395,
+          "total_requests": 3390000
+        }
+      ]
+    },
+    {
+      "name": "pool_api_gateway",
+      "partition": "Common",
+      "load_balancing_mode": "round-robin",
+      "monitor": "/Common/tcp_8443",
+      "description": "Microservices Ingress API Gateway",
+      "min_active_members": 1,
+      "members": [
+        {
+          "name": "api01.internal.mil:8443",
+          "node_name": "api01.internal.mil",
+          "partition": "Common",
+          "address": "10.100.20.31",
+          "port": 8443,
+          "session": "user-enabled",
+          "state": "enabled",
+          "monitor_status": "up",
+          "ratio": 1,
+          "priority_group": 0,
+          "active_connections": 120,
+          "total_requests": 980400
+        },
+        {
+          "name": "api02.internal.mil:8443",
+          "node_name": "api02.internal.mil",
+          "partition": "Common",
+          "address": "10.100.20.32",
+          "port": 8443,
+          "session": "user-enabled",
+          "state": "enabled",
+          "monitor_status": "down",
+          "ratio": 1,
+          "priority_group": 0,
+          "active_connections": 0,
+          "total_requests": 420000
+        }
+      ]
+    },
+    {
+      "name": "pool_legacy_solo",
+      "partition": "Common",
+      "load_balancing_mode": "round-robin",
+      "monitor": "/Common/tcp",
+      "description": "Single-node Legacy Application (Safety Test Target)",
+      "min_active_members": 1,
+      "members": [
+        {
+          "name": "app_solo.internal.mil:8080",
+          "node_name": "app_solo.internal.mil",
+          "partition": "Common",
+          "address": "10.100.20.90",
+          "port": 8080,
+          "session": "user-enabled",
+          "state": "enabled",
+          "monitor_status": "up",
+          "ratio": 1,
+          "priority_group": 0,
+          "active_connections": 12,
+          "total_requests": 50120
+        }
+      ]
+    },
+    {
+      "name": "pool_all_down",
+      "partition": "Common",
+      "load_balancing_mode": "round-robin",
+      "monitor": "/Common/http",
+      "description": "Decommissioned Service (All Members Down)",
+      "min_active_members": 1,
+      "members": [
+        {
+          "name": "dead01.internal.mil:80",
+          "node_name": "dead01.internal.mil",
+          "partition": "Common",
+          "address": "10.100.20.98",
+          "port": 80,
+          "session": "user-enabled",
+          "state": "enabled",
+          "monitor_status": "down",
+          "ratio": 1,
+          "priority_group": 0,
+          "active_connections": 0,
+          "total_requests": 12000
+        },
+        {
+          "name": "dead02.internal.mil:80",
+          "node_name": "dead02.internal.mil",
+          "partition": "Common",
+          "address": "10.100.20.99",
+          "port": 80,
+          "session": "user-enabled",
+          "state": "enabled",
+          "monitor_status": "down",
+          "ratio": 1,
+          "priority_group": 0,
+          "active_connections": 0,
+          "total_requests": 11500
+        }
+      ]
+    }
+  ],
+  "virtual_servers": [
+    {
+      "name": "vs_sharepoint_prod_https",
+      "partition": "Common",
+      "destination": "/Common/10.100.10.50:443",
+      "destination_ip": "10.100.10.50",
+      "destination_port": 443,
+      "ip_protocol": "tcp",
+      "pool": "/Common/pool_sharepoint_https",
+      "profiles": ["/Common/tcp-wan-optimized", "/Common/http", "/Common/clientssl-dod-pki"],
+      "source_address_translation": { "type": "automap" },
+      "description": "SharePoint Enterprise Portal (CAC Authenticated)",
+      "fqdns": ["sharepoint.enterprise.mil", "portal.enterprise.mil"],
+      "enabled": true
+    },
+    {
+      "name": "vs_intranet_http_redirect",
+      "partition": "Common",
+      "destination": "/Common/10.100.10.51:80",
+      "destination_ip": "10.100.10.51",
+      "destination_port": 80,
+      "ip_protocol": "tcp",
+      "pool": "/Common/pool_intranet_http",
+      "profiles": ["/Common/tcp", "/Common/http"],
+      "source_address_translation": { "type": "automap" },
+      "description": "Port 80 Cleartext Intranet Portal",
+      "fqdns": ["intranet.enterprise.mil"],
+      "enabled": true
+    },
+    {
+      "name": "vs_pki_crl_distribution",
+      "partition": "Common",
+      "destination": "/Common/10.100.10.80:80",
+      "destination_ip": "10.100.10.80",
+      "destination_port": 80,
+      "ip_protocol": "tcp",
+      "pool": "/Common/pool_pki_crl",
+      "profiles": ["/Common/tcp", "/Common/http"],
+      "source_address_translation": { "type": "automap" },
+      "description": "High-throughput CRL Distribution Point",
+      "fqdns": ["crl.pki.enterprise.mil"],
+      "enabled": true
+    },
+    {
+      "name": "vs_exchange_owa_https",
+      "partition": "Common",
+      "destination": "/Common/10.100.10.60:443",
+      "destination_ip": "10.100.10.60",
+      "destination_port": 443,
+      "ip_protocol": "tcp",
+      "pool": "/Common/pool_exchange_owa",
+      "profiles": ["/Common/tcp-lan-optimized", "/Common/http", "/Common/clientssl-exchange"],
+      "source_address_translation": { "type": "automap" },
+      "description": "Exchange Web App Web Frontend",
+      "fqdns": ["mail.enterprise.mil", "owa.enterprise.mil"],
+      "enabled": true
+    },
+    {
+      "name": "vs_api_gateway_ingress",
+      "partition": "Common",
+      "destination": "/Common/10.100.10.70:443",
+      "destination_ip": "10.100.10.70",
+      "destination_port": 443,
+      "ip_protocol": "tcp",
+      "pool": "/Common/pool_api_gateway",
+      "profiles": ["/Common/tcp", "/Common/http", "/Common/clientssl-api"],
+      "source_address_translation": { "type": "automap" },
+      "description": "Enterprise Microservices Ingress",
+      "fqdns": ["api.enterprise.mil"],
+      "enabled": true
+    },
+    {
+      "name": "vs_legacy_mainframe_connector",
+      "partition": "Common",
+      "destination": "/Common/10.100.10.90:8080",
+      "destination_ip": "10.100.10.90",
+      "destination_port": 8080,
+      "ip_protocol": "tcp",
+      "pool": "/Common/pool_legacy_solo",
+      "profiles": ["/Common/tcp"],
+      "source_address_translation": { "type": "automap" },
+      "description": "Legacy Mainframe Integration Service",
+      "fqdns": ["legacy.enterprise.mil"],
+      "enabled": true
+    },
+    {
+      "name": "vs_offline_service",
+      "partition": "Common",
+      "destination": "/Common/10.100.10.95:443",
+      "destination_ip": "10.100.10.95",
+      "destination_port": 443,
+      "ip_protocol": "tcp",
+      "pool": "/Common/pool_all_down",
+      "profiles": ["/Common/tcp", "/Common/http"],
+      "source_address_translation": { "type": "automap" },
+      "description": "Decommissioned Endpoint",
+      "fqdns": ["archive.enterprise.mil"],
+      "enabled": true
+    }
+  ]
+}
